@@ -1,0 +1,73 @@
+ÁRBOL DE LA FAMILIA VARELA RODRÍGUEZ
+
+Cómo se abre
+  Doble clic en index.html. No hace falta instalar nada ni tener internet.
+  En el móvil o en otro ordenador: https://christianvr57-jpg.github.io/arbol-genealogico/
+  Esa web es pública: la ve cualquiera que tenga la dirección.
+  Los cambios de esta carpeta no salen en la web hasta que se suben a GitHub.
+
+Qué hay en la carpeta
+  index.html      la página
+  datos           lo que se cambia para añadir personas, fechas, historias...
+  fotos/familia   aquí van vuestras fotos, vídeos y audios
+  fotos/pueblos   fotos de Lema y Leiloio con licencia libre
+  documentos      copias de partidas, esquelas y otros papeles
+  para-el-movil   la misma web en un solo archivo, para llevarla en el teléfono
+  notas           hallazgos y direcciones de internet de donde sale cada cosa
+  codigo          el diseño y el funcionamiento (no hace falta tocarlo)
+  tipografias     las letras Familjen Grotesk y Figtree, de uso libre
+
+Cómo añadir a una persona
+  1. Haz una copia de la carpeta, por si acaso.
+  2. Abre datos/personas.js con el Bloc de notas.
+  3. Copia el bloque de alguien parecido, desde la llave { hasta }, y pégalo antes del ] final de la lista
+     de personas. Entre bloque y bloque tiene que haber una coma.
+  4. Cambia los datos:
+
+     { id: "manuela", nombre: "Manuela", apellido1: "Pose", apellido2: "Lema", sexo: "m",
+       padre: "", madre: "", vive: false, estado: "documento", fuente: "partida-manuela",
+       nacimiento: { fecha: "1902-05-14", lugar: "lema", estado: "documento", fuente: "partida-manuela" },
+       muerte: { fecha: "1980", aprox: true, lugar: "lema", estado: "familia", fuente: "christian" },
+       oficio: { texto: "Labradora", estado: "familia", fuente: "christian" },
+       historia: { texto: "Una frase o dos.", estado: "familia", fuente: "christian" } },
+
+     id        una clave corta, sin espacios ni tildes, que no use nadie más
+     sexo      "h" o "m"
+     padre     la clave de su padre, si está en la lista. Igual con madre
+     fecha     "1902-05-14", "1902-05" o "1902". Con aprox: true sale «hacia 1902»
+     lugar     la clave de un pueblo de datos/lugares.js
+     entierro  dentro de «muerte», el pueblo donde está enterrado: entierro: "lema"
+     entre     dentro de «nacimiento», cuando hay dos años posibles: entre: "1928 o 1929"
+     hermanoDe la clave de un hermano, cuando todavía no se sabe quiénes eran los padres
+     estado    "documento", "familia", "probable" o "sin"
+     fuente    una clave de FUENTES, en datos/familia.js
+
+  5. Para que salga en el árbol, pon su clave en la persona de abajo. Si Manuela es la madre de Pedro,
+     en el bloque de Pedro escribe madre: "manuela".
+  6. Si el parentesco solo es probable, añade en la persona de abajo:
+     parentesco: { estado: "probable", fuente: "christian" }
+  7. Las bodas van en la lista PAREJAS, al final del mismo archivo.
+  8. Guarda y recarga la página. El árbol, el abanico, los apellidos, el recorrido y el buscador cambian solos.
+
+Si no sabes un dato, bórralo o déjalo vacío. No pongas nunca un dato inventado.
+
+Otros datos
+  datos/anecdotas.js    historias
+  datos/fotos.js        fotos, vídeos y audios
+  datos/documentos.js   documentos
+  datos/lugares.js      pueblos del mapa
+  datos/plan.js         lo que falta por averiguar
+  datos/familia.js      títulos de las secciones y fuentes
+  Cada archivo lleva arriba un ejemplo.
+
+La versión para el móvil
+  Está en la carpeta para-el-movil. Es un solo archivo con todo dentro y funciona sin internet.
+  No se actualiza sola: cuando cambies algo en «datos», hay que volver a crearla con
+  codigo/crear-version-movil.py (necesita Python) y volver a pasarla al teléfono.
+
+El botón del ojo
+  Los nombres se ven siempre. Si lo pulsas, se ponen borrosos los de las personas vivas,
+  por si quieres enseñar o grabar la página. Se quita pulsando otra vez.
+
+Si la página se queda en blanco
+  Casi siempre es una coma o unas comillas que faltan en el último archivo que tocaste. Vuelve a tu copia.
