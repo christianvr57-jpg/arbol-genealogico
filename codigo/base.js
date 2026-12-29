@@ -81,7 +81,8 @@ window.F = (function () {
     if (directos[id]) r = ramaDePosicion(directos[id].gen, directos[id].pos);
     else {
       const h = hermanosDe(id).find(x => directos[x.id]);
-      if (h) r = ramaDe(h.id);
+      if (p.cercaDe) r = ramaDe(p.cercaDe);
+      else if (h) r = ramaDe(h.id);
       else r = (p.padre && ramaDe(p.padre)) || (p.madre && ramaDe(p.madre)) || "";
       if (r === "yo") r = "yo";
     }
@@ -112,7 +113,14 @@ window.F = (function () {
   const NOMBRES_GEN = ["", "Padres", "Abuelos", "Bisabuelos", "Tatarabuelos", "Trastatarabuelos"];
   const NUMEROS = ["", "", "", "", "", "", "Seis", "Siete", "Ocho", "Nueve", "Diez", "Once", "Doce", "Trece", "Catorce", "Quince"];
   const nombreGeneracion = g => NOMBRES_GEN[g] || `${NUMEROS[g] || g} generaciones atrás`;
+  /* Un parentesco que llega a través de otro solo probable también es solo posible. */
+  const dudoso = id => { const p = personas[id]; return !!p && !directos[id] && (!!(p.parentesco && ["probable", "sin"].includes(p.parentesco.estado)) || dudoso(p.padre) || dudoso(p.madre)); };
   function parentesco(id) {
+    if (personas[id].relacion) return personas[id].relacion;
+    const t = parentescoSeguro(id);
+    return dudoso(id) ? "Posible " + t.charAt(0).toLowerCase() + t.slice(1) : t;
+  }
+  function parentescoSeguro(id) {
     const p = personas[id], f = p.sexo === "m", o = f ? "a" : "o";
     const k = vinculo(id);
     if (k) {
@@ -141,6 +149,7 @@ window.F = (function () {
     if (c) {
       const casados = parejaEntre(id, c.id);
       const que = casados && casados.tipo === "pareja" ? "Pareja" : f ? "Mujer" : "Marido";
+      if (/ de (mi|un antepasado)/.test(parentescoSeguro(c.id))) { const s = parentesco(c.id); return `${que} de ${completo(c)}, ${s.charAt(0).toLowerCase() + s.slice(1)}`; }
       const suyo = parentesco(c.id).replace(/ por parte de (padre|madre)$/, "");
       return `${que} de mi ${suyo.charAt(0).toLowerCase() + suyo.slice(1)} ${c.nombre}`;
     }
@@ -201,5 +210,5 @@ window.F = (function () {
   momentos.sort((a, b) => a.anio - b.anio);
 
   return { personas, lista, lugares, yo, e, sinTildes, apellidos, completo, iniciales, anio, fechaTexto, vive, anios, hijosDe, hermanosDe, parejasDe, parejaEntre,
-    directos, ramaDe, ramaDePosicion, ramasDePosicion, ABUELOS, nombreGeneracion, parentesco, nombre, boton, punto, tapa, rico, fuente, ESTADOS, momentos };
+    directos, ramaDe, ramaDePosicion, ramasDePosicion, ABUELOS, nombreGeneracion, parentesco, dudoso, nombre, boton, punto, tapa, rico, fuente, ESTADOS, momentos };
 })();

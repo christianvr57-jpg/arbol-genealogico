@@ -39,6 +39,8 @@ Cómo añadir a una persona
      entierro  dentro de «muerte», el pueblo donde está enterrado: entierro: "lema"
      entre     dentro de «nacimiento», cuando hay dos años posibles: entre: "1928 o 1929"
      hermanoDe la clave de un hermano, cuando todavía no se sabe quiénes eran los padres
+     cercaDe   cuando no se sabe de quién es hijo o pareja: la clave de alguien de su rama
+     relacion  junto con cercaDe, lo que sí se sabe: "Bisnieta de Pedro". Sale debajo del árbol
      estado    "documento", "familia", "probable" o "sin"
      fuente    una clave de FUENTES, en datos/familia.js
 
@@ -47,6 +49,7 @@ Cómo añadir a una persona
   6. Si el parentesco solo es probable, añade en la persona de abajo:
      parentesco: { estado: "probable", fuente: "christian" }
   7. Las bodas van en la lista PAREJAS, al final del mismo archivo.
+     Si alguien tiene pareja en PAREJAS, sale a su lado en el árbol.
   8. Guarda y recarga la página. El árbol, el abanico, los apellidos, el recorrido y el buscador cambian solos.
 
 Si no sabes un dato, bórralo o déjalo vacío. No pongas nunca un dato inventado.

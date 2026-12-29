@@ -74,13 +74,16 @@
     const l = grupo(pa, ma);
     if (l) familias.push(`<div class="familia"><h3>Familia ${e([pa && pa.apellido1, ma && ma.apellido1].filter(Boolean).join(" ")) || "sin apellidos"}</h3><ul>${l}</ul></div>`);
   });
+  const sueltos = F.lista.filter(p => p.relacion);
+  $("sin-sitio").hidden = !sueltos.length;
+  $("sin-sitio").innerHTML = `<h2>Falta saber su sitio exacto</h2><p>Salen en las esquelas, pero no dicen de quién son hijos o pareja.</p><ul>${sueltos.map(p => `<li data-ramas="${F.ramaDe(p.id)}">${F.punto(F.ramaDe(p.id))}<div>${F.boton(p.id, "", `persona ${F.ramaDe(p.id)}`)}<small>${F.tapa(p.relacion)}</small></div></li>`).join("")}</ul>`;
   if (!familias.length) $("abre-parientes").hidden = true;
   $("lista-parientes").innerHTML = familias.join("");
   F.muestraParientes = si => { $("lista-parientes").hidden = !si; $("abre-parientes").setAttribute("aria-expanded", si); };
   $("abre-parientes").addEventListener("click", () => F.muestraParientes($("lista-parientes").hidden));
 
   $("leyenda").innerHTML = F.ABUELOS.map((a, i) => `<span>${F.punto(a.rama)}Rama ${["del abuelo paterno", "de la abuela paterna", "del abuelo materno", "de la abuela materna"][i]}</span>`).join("") +
-    `<span>${F.punto("yo")}Yo</span><span><svg width="34" height="16" aria-hidden="true"><rect class="l-prob" x="1.5" y="1.5" width="31" height="13" rx="6"/></svg>Parentesco probable</span><span><svg width="22" height="22" aria-hidden="true"><circle class="l-falta" cx="11" cy="11" r="9"/><text x="11" y="15.5" font-size="13" font-weight="700" text-anchor="middle">?</text></svg>Aún no se sabe</span><span><svg width="26" height="16" aria-hidden="true"><circle class="anillo" cx="9" cy="8" r="6"/><circle class="anillo" cx="17" cy="8" r="6"/></svg>Pareja</span>`;
+    `<span>${F.punto("yo")}Yo</span><span><svg width="34" height="16" aria-hidden="true"><rect class="l-prob" x="1.5" y="1.5" width="31" height="13" rx="6"/></svg>Parentesco probable</span><span><svg width="22" height="22" aria-hidden="true"><circle class="l-falta" cx="11" cy="11" r="9"/><text x="11" y="15.5" font-size="13" font-weight="700" text-anchor="middle">?</text></svg>Aún no se sabe</span><span><svg width="34" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="13" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Pareja de un pariente</span><span><svg width="26" height="16" aria-hidden="true"><circle class="anillo" cx="9" cy="8" r="6"/><circle class="anillo" cx="17" cy="8" r="6"/></svg>Pareja</span>`;
 
   /* ---------- buscador ---------- */
   const campo = $("buscar"), sug = $("sugerencias");

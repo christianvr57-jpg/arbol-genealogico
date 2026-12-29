@@ -11,5 +11,5 @@ window.PLAN = [
     paso: "Preguntar en casa el año exacto del accidente para buscar la noticia." },
   { persona: "carmen", falta: "El día en que nació y cómo se llamaban sus padres, un Gómez y una Novo.",
     donde: "Registro Civil de Malpica de Bergantiños y libros de la parroquia de Santa María de Leiloio.",
-    paso: "Pedir su partida de nacimiento y preguntar en casa si tenía un hermano llamado Manuel." }
+    paso: "Pedir su partida de nacimiento y preguntar en casa si [[manuel-gomez|Manuel Gómez Novo]] era su hermano." }
 ];

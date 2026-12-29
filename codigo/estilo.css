@@ -83,6 +83,14 @@ h1 span { display: block; white-space: nowrap; }
 .arbol [role=button]:focus { outline: none; }
 .media > path, .gajo > path { fill: var(--c); }
 .gajo > path { stroke: var(--gris); stroke-width: 2; }
+.arbol .politico { --c: var(--suave); }
+.arbol .politico > path { fill: var(--fondo); }
+.arbol .politico text { fill: var(--tinta); }
+.sin-sitio { margin-bottom: 32px; }
+.sin-sitio p { margin: 4px 0 16px; color: var(--suave); }
+.sin-sitio ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px 40px; }
+.sin-sitio li { display: flex; gap: 12px; align-items: baseline; }
+.sin-sitio small { display: block; color: var(--suave); }
 .corte { stroke: var(--gris); stroke-width: 2; pointer-events: none; }
 .arbol .yo > path { fill: var(--tinta); }
 .arbol .yo text { fill: var(--fondo); }

@@ -33,6 +33,8 @@
     const gente = (t, l) => l.length ? `<div class="gente"><h3>${t}</h3><div>${l.map(q => F.boton(q.id, "", `persona chapa ${F.ramaDe(q.id)}`)).join("")}</div></div>` : "";
     const padres = [personas[p.padre], personas[p.madre]].filter(Boolean);
     if (padres.length) anota("los padres", p.parentesco || p);
+    else if (p.hermanoDe) anota("los hermanos", p.parentesco || p);
+    if (p.relacion) anota("el parentesco", p);
     const parejas = F.parejasDe(p.id);
     parejas.forEach(q => {
       const x = F.parejaEntre(p.id, q.id);
@@ -46,7 +48,7 @@
     pruebas.forEach(x => { const f = porFuente[x.fuente] = porFuente[x.fuente] || {}; (f[x.estado] = f[x.estado] || new Set()).add(x.que); });
     if (p.historia) { const f = porFuente[p.historia.fuente] = porFuente[p.historia.fuente] || {}; (f[p.historia.estado] = f[p.historia.estado] || new Set()).add("la historia"); }
     const junta = s => { const l = [...s]; return l.length > 1 ? l.slice(0, -1).join(", ") + " y " + l[l.length - 1] : l[0]; };
-    const seguro = Object.entries(porFuente).map(([k, est]) => `<li>${Object.entries(est).map(([s, q]) => `<span class="estado ${s}">${F.ESTADOS[s]}</span>: ${junta(q)}.`).join(" ")} <span class="fuente">${F.tapa(F.fuente(k) || "Sin fuente")}.</span></li>`).join("");
+    const seguro = Object.entries(porFuente).map(([k, est]) => `<li>${Object.entries(est).map(([s, q]) => `<span class="estado ${s}">${F.ESTADOS[s]}:</span> ${junta(q)}.`).join(" ")} <span class="fuente">${F.tapa(F.fuente(k) || "Sin fuente")}.</span></li>`).join("");
     const falta = PLAN.some(x => x.persona === p.id);
 
     return `<button type="button" class="cerrar" data-cerrar aria-label="Cerrar">${equis}</button>${fotoDe(p)}
@@ -104,6 +106,7 @@
   F.salta = id => (desde && desde.enArbol ? F.irA(id) : F.abre(id));
   F.irA = function (id) {
     let el = document.querySelector(`#desliza [data-persona="${id}"]`);
+    if (!el) el = document.querySelector(`#sin-sitio [data-persona="${id}"]`);
     if (!el) { F.muestraParientes(true); el = document.querySelector(`#lista-parientes [data-persona="${id}"]`); }
     if (!el) return F.abre(id);
     el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
